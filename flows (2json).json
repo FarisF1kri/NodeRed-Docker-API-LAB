@@ -1,0 +1,77 @@
+[
+    {
+        "id": "7f90f64bb76036ea",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ca9ae68a5380605d",
+        "type": "http in",
+        "z": "7f90f64bb76036ea",
+        "name": "http in",
+        "url": "/api/rugani",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "0ea256376d6e85f2",
+                "d1a026659acbc625"
+            ]
+        ]
+    },
+    {
+        "id": "58c77856d543eac4",
+        "type": "http response",
+        "z": "7f90f64bb76036ea",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 500,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "d1a026659acbc625",
+        "type": "function",
+        "z": "7f90f64bb76036ea",
+        "name": "function ",
+        "func": "msg.payload = {\n    \"My_Phone_IP\": msg.req.ip,\n    \"Browser_Type\": msg.req.headers['user-agent'],\n    \"Data_Type\": msg.req.headers['content-type'] || \"No content-type (GET request)\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 180,
+        "wires": [
+            [
+                "58c77856d543eac4"
+            ]
+        ]
+    },
+    {
+        "id": "0ea256376d6e85f2",
+        "type": "debug",
+        "z": "7f90f64bb76036ea",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 260,
+        "y": 300,
+        "wires": []
+    }
+]
